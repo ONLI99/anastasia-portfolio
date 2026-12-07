@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#F5F1EB">
+    <meta name="description" content="Портреты, иллюстрации и объёмные стикеры ручной работы от Анастасии">
+    <title>Анастасия — Художник | Портреты и объёмные стикеры</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Первый экран: фотография находится фоном и под шапкой -->
+    <div class="hero-wrapper">
+        <div class="photo-slot hero-bg-slot" id="heroPhotoSlot">
+            <img src="img/hero.jpg" alt="" class="hero-bg-image">
+            <span class="photo-hint">Добавь фотографию: img/hero.jpg</span>
+        </div>
+
+        <header class="header">
+            <div class="header-inner">
+                <a href="#" class="logo">ANASTASIA<span></span></a>
+
+                <nav class="nav" aria-label="Основная навигация">
+                    <a href="#about">Обо мне</a>
+                    <a href="#portfolio">Мои работы</a>
+                    <a href="#contacts">Контакты</a>
+                </nav>
+
+                <button class="theme-toggle" id="themeToggle" type="button"
+                        aria-label="Переключить тему">☾</button>
+            </div>
+        </header>
+
+        <section class="hero">
+            <div class="hero-content">
+                <p class="hero-subtitle">ТВОРЧЕСТВО • ИСКУССТВО • ДЕТАЛИ</p>
+                <h1>Искусство,<br>которое хочется<br><span>чувствовать.</span></h1>
+                <p class="hero-description">
+                    Создаю художественные портреты в разных техниках:
+                    карандашом, акрилом и в цифровом формате.
+                    Каждая работа — история, наполненная характером и эмоциями.
+                </p>
+                <a href="#portfolio" class="hero-button">Смотреть работы <span>↗</span></a>
+            </div>
+        </section>
+    </div>
+
+    <!-- Портфолио -->
+    <section class="portfolio" id="portfolio">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Мои работы</h2>
+                <span class="section-hint">Выбери технику, чтобы посмотреть примеры и узнать подробности</span>
+            </div>
+
+            <div class="cards-grid">
+                <div class="work-card" data-category="pencil" role="button" tabindex="0"
+                     aria-label="Посмотреть портреты карандашом">
+                    <div class="photo-slot card-slot">
+                        <div class="slot-placeholder"><strong>Портреты карандашом</strong><span>img/cover-pencil.jpg</span></div>
+                        <img src="img/cover-pencil.jpg" alt="Портрет карандашом"
+                             onload="this.parentElement.classList.add('loaded')"
+                             onerror="this.style.display='none'">
+                    </div>
+                    <div class="card-overlay">
+                        <div><h3>Карандаш</h3><p>Тонкие линии, детали и живые эмоции</p></div>
+                        <div class="circle-arrow">→</div>
+                    </div>
+                </div>
+
+                <div class="work-card" data-category="acrylic" role="button" tabindex="0"
+                     aria-label="Посмотреть портреты акрилом">
+                    <div class="photo-slot card-slot">
+                        <div class="slot-placeholder"><strong>Портреты акрилом</strong><span>img/cover-acrylic.jpg</span></div>
+                        <img src="img/cover-acrylic.jpg" alt="Портрет акрилом"
+                             onload="this.parentElement.classList.add('loaded')"
+                             onerror="this.style.display='none'">
+                    </div>
+                    <div class="card-overlay">
+                        <div><h3>Акрил</h3><p>Цвет, фактура и выразительная живопись</p></div>
+                        <div class="circle-arrow">→</div>
+                    </div>
+                </div>
+
+                <div class="work-card" data-category="digital" role="button" tabindex="0"
+                     aria-label="Посмотреть цифровые портреты">
+                    <div class="photo-slot card-slot">
+                        <div class="slot-placeholder"><strong>Цифровые портреты</strong><span>img/cover-digital.jpg</span></div>
+                        <img src="img/cover-digital.jpg" alt="Цифровой портрет"
+                             onload="this.parentElement.classList.add('loaded')"
+                             onerror="this.style.display='none'">
+                    </div>
+                    <div class="card-overlay">
+                        <div><h3>Цифровой рисунок</h3><p>Современные иллюстрации по фотографии</p></div>
+                        <div class="circle-arrow">→</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="details-drawer" id="detailsDrawer" aria-hidden="true">
+                <div class="drawer-inner">
+                    <div class="drawer-box">
+                        <div class="drawer-gallery" id="drawerGallery"></div>
+                        <div class="drawer-info">
+                            <h3 id="drawerTitle">Название</h3>
+                            <p id="drawerDesc">Описание категории</p>
+                            <div class="drawer-price" id="drawerPrice">Стоимость уточняется</div>
+                            <div class="drawer-actions">
+                                <a href="https://t.me" target="_blank" rel="noopener noreferrer"
+                                   class="btn-pill" id="drawerOrderBtn">Заказать в Telegram →</a>
+                                <button class="close-drawer" id="closeDrawerBtn" type="button">Свернуть</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Объёмные стикеры -->
+    <section class="portfolio stickers-section" id="stickers">
+        <div class="container stickers-container">
+            <div class="section-header">
+                <h2 class="section-title">Объёмные стикеры</h2>
+                <span class="section-hint">Небольшие детали, которые делают вещи особенными</span>
+            </div>
+
+            <div class="stickers-layout">
+                <div class="work-card stickers-card" data-category="stickers" role="button" tabindex="0"
+                     aria-label="Посмотреть объёмные стикеры">
+                    <div class="photo-slot card-slot">
+                        <div class="slot-placeholder">
+                            <strong>Объёмные 3D-стикеры</strong>
+                            <span>img/cover-stickers.jpg</span>
+                        </div>
+                        <img src="img/cover-stickers.jpg" alt="Объёмные стикеры ручной работы"
+                             onload="this.parentElement.classList.add('loaded')"
+                             onerror="this.style.display='none'">
+                    </div>
+                    <div class="card-overlay">
+                        <div><h3>Объёмные стикеры</h3><p>Глянцевые наклейки ручной работы</p></div>
+                        <div class="circle-arrow">→</div>
+                    </div>
+                </div>
+
+                <div class="stickers-copy">
+                    <span class="eyebrow">МАЛЕНЬКОЕ ИСКУССТВО</span>
+                    <h3>Добавьте немного объёма в повседневность</h3>
+                    <p>
+                        Создаю объёмные стикеры ручной работы с гладким глянцевым
+                        покрытием из эпоксидной смолы. Можно выбрать готовый вариант
+                        или обсудить индивидуальный дизайн.
+                    </p>
+                    <p>
+                        Такие детали украсят чехол телефона, ноутбук, наушники,
+                        ежедневник и другие любимые вещи.
+                    </p>
+                    <a href="#contacts" class="text-link">Обсудить свой дизайн <span>↗</span></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Обо мне -->
+    <section class="about-section" id="about">
+        <div class="container about-grid">
+            <div class="polaroid-wrapper">
+                <div class="tape"></div>
+                <div class="polaroid-card">
+                    <div class="photo-slot polaroid-photo">
+                        <div class="slot-placeholder"><strong>Фото Анастасии</strong><span>img/about.jpg</span></div>
+                        <img src="img/about.jpg" alt="Анастасия"
+                             onload="this.parentElement.classList.add('loaded')"
+                             onerror="this.style.display='none'">
+                    </div>
+                </div>
+            </div>
+
+            <div class="about-text">
+                <h2>О художнице</h2>
+                <p>
+                    Меня зовут Анастасия. Я художник, и для меня рисование —
+                    это возможность передавать эмоции, характер и настроение
+                    через образы.
+                </p>
+                <p>
+                    Создаю портреты в трёх техниках: карандашом, акрилом
+                    и в цифровом формате. Также делаю объёмные стикеры
+                    с глянцевым покрытием, которые могут стать яркой деталью
+                    ваших любимых вещей.
+                </p>
+                <a href="#contacts" class="btn-pill about-btn">Связаться со мной →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Контакты -->
+    <footer id="contacts">
+        <div class="brush-divider"></div>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-title">
+                    <h2>Свяжитесь со мной</h2>
+                    <p>Буду рада создать особенную работу специально для вас!</p>
+                </div>
+                <ul class="contact-list">
+                    <li>✈️ Telegram: @username</li>
+                    <li>📷 Instagram: @anastasia_art</li>
+                    <li>📍 Доставка по всей России</li>
+                </ul>
+                <div>
+                    <a href="https://t.me/username" target="_blank" rel="noopener noreferrer"
+                       class="btn-pill btn-light">Написать мне →</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2026 Anastasia. Все права защищены.</span>
+                <span>Портреты • Иллюстрации • Объёмные стикеры</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
