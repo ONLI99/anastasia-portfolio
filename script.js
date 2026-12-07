@@ -4,7 +4,10 @@
 // ==========================================
 
 // Замени на настоящий Telegram-ник Анастасии без символа @.
-const telegramUser = "username";
+// Контакты Анастасии
+const telegramUser = "mirosh_nastia";
+
+const maxUserUrl = "https://max.ru/u/f9LHodD0cOK9ySWEzbw6f7ntsMP49KdvTwwI87-IVQdYy9nYBE6owXK4jyI";
 
 // ==========================================
 // КАТЕГОРИИ ПОРТФОЛИО
@@ -65,6 +68,22 @@ const drawerPrice = document.getElementById("drawerPrice");
 const drawerGallery = document.getElementById("drawerGallery");
 const closeDrawerBtn = document.getElementById("closeDrawerBtn");
 const drawerOrderBtn = document.getElementById("drawerOrderBtn");
+// Создаём дополнительную кнопку MAX
+let drawerMaxBtn = null;
+
+if (drawerOrderBtn) {
+    drawerMaxBtn = drawerOrderBtn.cloneNode(false);
+
+    drawerMaxBtn.removeAttribute("id");
+    drawerMaxBtn.href = maxUserUrl;
+    drawerMaxBtn.textContent = "Заказать в MAX →";
+    drawerMaxBtn.setAttribute("aria-label", "Заказать через MAX");
+
+    drawerMaxBtn.target = "_blank";
+    drawerMaxBtn.rel = "noopener noreferrer";
+
+    drawerOrderBtn.insertAdjacentElement("afterend", drawerMaxBtn);
+}
 
 // ==========================================
 // ОТКРЫТИЕ И ЗАКРЫТИЕ КАТЕГОРИИ
@@ -80,12 +99,17 @@ function openCategory(key) {
     drawerPrice.textContent = category.price;
 
     // Формируем ссылку для заказа в Telegram
-    if (drawerOrderBtn) {
-        const message = `Здравствуйте! Меня интересует заказ: ${category.title}`;
+ // Формируем ссылки для заказа
+const message = `Здравствуйте! Меня интересует заказ: ${category.title}`;
 
-        drawerOrderBtn.href =
-            `https://t.me/${telegramUser}?text=${encodeURIComponent(message)}`;
-    }
+if (drawerOrderBtn) {
+    drawerOrderBtn.href =
+        `https://t.me/${telegramUser}?text=${encodeURIComponent(message)}`;
+}
+
+if (drawerMaxBtn) {
+    drawerMaxBtn.href = maxUserUrl;
+}
 
     // Очищаем старую галерею
     drawerGallery.replaceChildren();

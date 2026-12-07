@@ -1122,3 +1122,112 @@ footer {
         animation-iteration-count: 1 !important;
     }
 }
+
+/* ===== СОЦИАЛЬНЫЕ СЕТИ ===== */
+
+.social-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 28px;
+}
+
+.social-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 17px;
+    border: 1px solid var(--text-dark);
+    border-radius: 50px;
+    color: var(--text-dark);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    transition: transform .3s ease,
+                background .3s ease,
+                color .3s ease,
+                box-shadow .3s ease;
+}
+
+.social-link svg {
+    width: 19px;
+    height: 19px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+}
+
+.social-link svg path {
+    fill: currentColor;
+    stroke: none;
+}
+
+.social-link svg .max-line {
+    fill: none;
+    stroke: var(--bg-cream);
+    stroke-width: 1.5;
+}
+
+.social-link svg .social-dot {
+    fill: currentColor;
+    stroke: none;
+}
+
+.social-link:hover {
+    transform: translateY(-4px);
+    background: var(--text-dark);
+    color: var(--bg-cream);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .12);
+}
+
+.footer-delivery {
+    max-width: 270px;
+    align-self: center;
+}
+
+.footer-delivery p {
+    line-height: 1.8;
+}
+
+.delivery-note {
+    opacity: .65;
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+@media (max-width: 600px) {
+    .social-links {
+        gap: 9px;
+    }
+
+    .social-link {
+        padding: 10px 13px;
+        font-size: 11px;
+    }
+
+    .footer-delivery {
+        margin-top: 25px;
+    }
+}
+/* Кнопки заказа в Telegram и MAX */
+#drawerOrderBtn + a {
+    margin-left: 8px;
+}
+
+#drawerOrderBtn,
+#drawerOrderBtn + a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: all .3s ease;
+}
+
+#drawerOrderBtn + a:hover {
+    transform: translateY(-2px);
+}
