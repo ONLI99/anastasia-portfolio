@@ -39,7 +39,8 @@ const categories = {
         photos: [
             "img/digital-1.jpg",
             "img/digital-2.jpg",
-            "img/digital-3.jpg"
+            "img/digital-3.jpg",
+            "img/digital-4.jpg"
         ]
     },
 
